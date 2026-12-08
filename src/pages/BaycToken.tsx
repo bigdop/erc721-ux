@@ -12,8 +12,10 @@ export function BaycToken() {
     let owner: `0x${string}`
     try {
       owner = await publicClient.readContract({ address: ADDR.bayc, abi: baycAbi, functionName: 'ownerOf', args: [id] })
-    } catch {
-      throw new Error(`Le token #${tokenId} n'existe pas.`)
+    } catch (e: any) {
+      const reverted = e?.name === 'ContractFunctionExecutionError' && /revert|nonexistent|invalid token/i.test(e?.message ?? '')
+      if (reverted) throw new Error(`Le token #${tokenId} n'existe pas.`)
+      throw e
     }
     const uri = await publicClient.readContract({ address: ADDR.bayc, abi: baycAbi, functionName: 'tokenURI', args: [id] })
     return { owner, meta: await fetchMeta(uri) }
