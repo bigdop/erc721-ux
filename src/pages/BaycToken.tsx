@@ -23,7 +23,7 @@ export function BaycToken() {
   return (
     <div>
       <h2>FakeBAYC #{tokenId}</h2>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {error && <p className="err">{error}</p>}
       {data && (
         <>
           {data.meta.image && <img src={data.meta.image} alt={`#${tokenId}`} width={320} />}

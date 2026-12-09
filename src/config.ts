@@ -58,6 +58,11 @@ export const evaluatorAbi = parseAbi([
   'function ex3_claimedFakeMeebits()',
 ])
 
+export const pointsAbi = parseAbi([
+  'function balanceOf(address) view returns (uint256)',
+  'function symbol() view returns (string)',
+])
+
 export const publicClient = createPublicClient({ chain: sepolia, transport: http(SEPOLIA_RPC) })
 export const mainnetClient = createPublicClient({ chain: mainnet, transport: http(MAINNET_RPC) })
 

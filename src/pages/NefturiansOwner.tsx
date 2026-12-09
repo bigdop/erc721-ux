@@ -15,7 +15,7 @@ export function NefturiansOwner() {
   return (
     <div>
       <h2>Nefturians de {address && isAddress(address) ? <Who address={address} /> : address}</h2>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {error && <p className="err">{error}</p>}
       {data?.length === 0 && <p>Aucun token.</p>}
       <ul>{data?.map((id) => <li key={id.toString()}>#{id.toString()}</li>)}</ul>
     </div>

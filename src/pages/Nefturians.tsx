@@ -16,7 +16,7 @@ export function Nefturians() {
   return (
     <div>
       <h2>FakeNefturians</h2>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {error && <p className="err">{error}</p>}
       {data && <p>Prix : {formatEther(data.price)} ETH</p>}
       <button disabled={!w.account || !data || buy.busy} onClick={() => data && buy.run(
         async () => { const { account } = need(); await publicClient.simulateContract({ address: ADDR.nefturians, abi: nefturiansAbi, functionName: 'buyAToken', account, value: data.price }) },

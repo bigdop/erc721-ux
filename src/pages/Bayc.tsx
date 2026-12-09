@@ -30,7 +30,7 @@ export function Bayc() {
   return (
     <div>
       <h2>{data?.name ?? 'FakeBAYC'}</h2>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {error && <p className="err">{error}</p>}
       {data && <p>Total mint : {data.total.toString()}</p>}
       <button disabled={!w.account || claim.busy} onClick={() => call(claim, ADDR.bayc, baycAbi, 'claimAToken')}>Claim un token</button>
       <TxStatus state={claim.state} />

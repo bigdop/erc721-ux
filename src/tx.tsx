@@ -42,6 +42,6 @@ export function TxStatus({ state }: { state: TxState }) {
     case 'wallet': return <p>Confirme dans ton wallet...</p>
     case 'pending': return <p>En attente de confirmation : <a href={etherscanTx(state.hash)} target="_blank" rel="noreferrer">{state.hash.slice(0, 12)}...</a></p>
     case 'success': return <p>Succes : <a href={etherscanTx(state.hash)} target="_blank" rel="noreferrer">voir sur Etherscan</a></p>
-    case 'error': return <p style={{ color: 'crimson' }}>Erreur : {state.message}</p>
+    case 'error': return <p className="err">Erreur : {state.message}</p>
   }
 }

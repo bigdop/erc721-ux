@@ -22,7 +22,7 @@ export function Meebits() {
   return (
     <div>
       <h2>FakeMeebits</h2>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+      {error && <p className="err">{error}</p>}
       <label>Token non reclame :{' '}
         <select value={sel ?? ''} onChange={(e) => setSel(e.target.value === '' ? undefined : Number(e.target.value))}>
           <option value="">-- choisir --</option>
